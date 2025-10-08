@@ -1,0 +1,168 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+<head>
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js">  </script>
+	<title>BOCAGE Fred | Developpeur informatique et de systèmes intelligents mécatroniques pour l'industrie et le spatial | fred.bocage@hotmail.fr</title>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+	<meta name="keywords" content="" />
+	<meta name="description" content="" />
+    <link href="favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+	<link rel="stylesheet" type="text/css" href="reset-fonts-grids.css" media="all" /> 
+	<link rel="stylesheet" type="text/css" href="resume.css" media="all" />
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+<style>
+	
+html,
+body {
+
+  background-image: url( "bg.webp" );
+}
+
+
+
+.card {
+  position: relative;
+  
+  width: 413px;
+  height: 533px;
+  overflow: hidden;
+
+  border-radius: 5px;
+  margin: -140px auto;
+}
+
+/*Light blue cover above the slide show*/
+.card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 900;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+  
+}
+
+
+.card_part {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 7;
+
+	display: flex;
+	align-items: center;
+	width: 100%;
+	height: 100%;
+
+	transform: translateY( -700px );
+	background-image: url( "resume.webp" );
+	-webkit-transition: .5s;
+	-moz-transition: .5s;
+	transition: .5s;
+
+	animation-duration: 180s;
+	animation-timing-function: cubic-bezier(0, 0, 0, 0.97);
+	animation-delay: 0s;
+	animation-iteration-count: 1;
+	animation-direction: normal;
+	animation-fill-mode: none;
+	animation-play-state: running;
+	animation-name: opaqTransition;
+
+}
+
+.paused {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 7;
+
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  
+  background-image: url( "resume.webp" );
+
+}
+
+
+
+@keyframes opaqTransition {
+  3% { transform: translateY( 0 ); }
+  25% { transform: translateY( 0 ); }
+  28% { transform: translateY( 0 ); }
+  100% { transform: translateY( 0 );}
+
+}
+
+
+
+</style>
+
+<script type="text/javascript"> 
+
+
+function listener(event) {
+  switch(event.type) {
+    case "animationstart":
+       break;
+    case "animationend":
+      document.getElementById("card_part").className = "paused";
+      break;
+    case "animationiteration":
+      break;
+  }
+}
+
+window.onload = function(){
+
+	var print = document.getElementById("print");
+
+    print.onclick = function() {
+        var element = document.getElementById("card_part");
+		element.addEventListener("animationstart", listener, false);
+		element.addEventListener("animationend", listener, false);
+		element.addEventListener("animationiteration", listener, false);
+
+		element.className = "card_part";
+    };
+
+    $("#card_part").click = function() {
+    	// Simulate an HTTP redirect:
+		
+    };
+           
+};
+
+
+
+</script>
+</head>
+<body>
+
+
+<div class="text-center" style="margin-bottom: 20px">
+	<div>
+		<a href="#" id="print" style="font-size: xxx-large;font-family: cursive;color: black;">Imprimer un cv</a>
+	</div>
+		<img src="print.webp" />
+		<a href="https://cv.tutospeed.com/bureau.html">
+			<div class="card">
+				<div id="card_part" class="card_part-one"></div>
+		 	</div>
+	 	</a>
+</div>
+<div ><img src="cafe.webp"  style="margin-top: -80%;margin-right: -80%;" /></div>
+<div ><img src="stylo.jpg"  width="240" style="margin-top: -78%;margin-right: 78%;" /></div>
+<div ><img src="postit_simis.webp" width="240" style="margin-top: -10%;margin-right: 70%;" /></div>
+  <div style="margin-left: 66%;margin-top: -20%;"><img width="240" src="postit_logiciel.webp"  /></div>
+
+</body>
+</html>
+
